@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "user": "sunset_dreams",
+    "avatarUrl": "https://i.pravatar.cc/150?u=alice",
+    "imageUrl": [
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=1422&fit=crop&q=80"
+    ]
+  },
+  {
+    "id": "2",
+    "user": "neon_nights",
+    "avatarUrl": "https://i.pravatar.cc/150?u=bob",
+    "imageUrl": [
+      "https://images.unsplash.com/photo-1554469384-e58fac16e23a?w=800&h=1422&fit=crop&q=80"
+    ]
+  },
+  {
+    "id": "3",
+    "user": "aesthetic_cafe",
+    "avatarUrl": "https://i.pravatar.cc/150?u=cafe",
+    "imageUrl": [
+      "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=800&h=1422&fit=crop&q=80"
+    ]
+  },
+  {
+    "id": "4",
+    "user": "mountain_wander",
+    "avatarUrl": "https://i.pravatar.cc/150?u=wanderer",
+    "imageUrl": [
+      "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=800&h=1422&fit=crop&q=80"
+    ]
+  },
+  {
+    "id": "5",
+    "user": "urban_explore",
+    "avatarUrl": "https://i.pravatar.cc/150?u=urban",
+    "imageUrl": [
+      "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=1422&fit=crop&q=80"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-story-seen: #e0e0e0;
+  --color-viewer-bg: #111111;
+  --color-progress-bg: rgba(255, 255, 255, 0.3);
+  --color-progress-fill: rgba(255, 255, 255, 1);
+  --font-inter: 'Inter', sans-serif;
+  
+  --animate-pulse-slow: pulse-slow 1.5s infinite ease-in-out;
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.9; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-black font-inter;
+    margin: 0;
+    overflow: hidden; /* Prevent body scroll on mobile */
+  }
+}
+
+/* Hide scrollbar for smooth horizontal scrolling */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Story gradient border */
+.story-gradient {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
