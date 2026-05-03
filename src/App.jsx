@@ -8,6 +8,8 @@ function App() {
   const [stories, setStories] = useState([]);
   const [feed, setFeed] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(-1);
+  const [isLiked, setIsLiked] = useState(false);
+  const [likesCount, setLikesCount] = useState(0);
 
   useEffect(() => {
     fetch('/stories.json')
@@ -24,6 +26,22 @@ function App() {
   }, []);
 
   const openStory = (index) => setCurrentIndex(index);
+  const toggleLike = () => setIsLiked(!isLiked);
+
+
+
+  useEffect(() => {
+    if (isLiked) {
+      setLikesCount(prev => prev + 1);
+    } else if (!isLiked && likesCount > 0) {
+      setLikesCount(prev => prev - 1);
+    }
+  }, [isLiked])
+
+
+
+
+
   const closeViewer = () => setCurrentIndex(-1);
 
   return (
@@ -33,7 +51,7 @@ function App() {
         <div className="flex-1 w-full flex flex-col bg-gray-50 overflow-y-auto">
           <Header />
           <StoriesList stories={stories} openStory={openStory} />
-          <Feed feed={feed} />
+          <Feed feed={feed} isLiked={isLiked} toggleLike={toggleLike} likesCount={likesCount} />
         </div>
 
         {currentIndex >= 0 && (

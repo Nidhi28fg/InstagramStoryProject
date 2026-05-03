@@ -4,7 +4,7 @@ import { FaRegComment } from "react-icons/fa";
 import { TbLocation } from "react-icons/tb";
 import { FaRegBookmark } from "react-icons/fa";
 
-export default function Feed({ feed }) {
+export default function Feed({ feed, isLiked, toggleLike, likesCount }) {
 
   console.log(feed);
   return (
@@ -24,24 +24,27 @@ export default function Feed({ feed }) {
             </div>
 
           </header>
-          <div key={post.id} className="h-[600px] flex flex-col rounded-lg bg-gray-200 animate-[pulse-slow_1.5s_infinite_ease-in-out]">
+          <div key={post.id} className=" flex flex-col rounded-lg bg-gray-200 animate-[pulse-slow_1.5s_infinite_ease-in-out]">
             {post.imageUrl.map((image, i) => {
               return <>
                 <img key={i} src={image} alt="" className="w-full h-full object-cover" />
+
+                <div className="py-4 flex justify-between">
+                  <div className="flex items-center gap-5">
+                    <Like isLiked={isLiked} toggleLike={toggleLike} likesCount={likesCount} />
+                    <FaRegComment size={24} />
+                    <TbLocation className="text-black rotate-2" size={28} />
+
+                  </div>
+                  <FaRegBookmark size={24} />
+
+                </div>
+                {likesCount > 0 ? <span className="px-1 text-sm font-semibold">{likesCount} likes</span> : ''}
               </>
             })}
 
           </div>
-          <div className="py-1 flex justify-between">
-            <div className="flex items-center gap-5">
-              <Like />
-              <FaRegComment size={24} />
-              <TbLocation className="text-black rotate-2" size={28} />
 
-            </div>
-            <FaRegBookmark size={24} />
-
-          </div>
 
         </>
       ))}
